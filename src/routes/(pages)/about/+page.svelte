@@ -1,14 +1,14 @@
 <script lang="ts">
-  import { PUBLIC_TWITCH_PARENT } from '$env/static/public';
+  import { PUBLIC_TWITCH_PARENT } from '$app/env/public';
 
-  import VideoNest from '$lib/VideoNest.svelte';
-  import PuppyDetails from '$lib/PuppyDetails.svelte';
-  import PuppyWeather from '$lib/PuppyWeather.svelte';
-  import LatestNews from '$lib/LatestNews.svelte';
-  // import VideoYouTube from '$lib/VideoYouTube.svelte';
-  import VideoTwitch from '$lib/VideoTwitch.svelte';
+  import VideoNest from '#lib/VideoNest.svelte';
+  import PuppyDetails from '#lib/PuppyDetails.svelte';
+  import PuppyWeather from '#lib/PuppyWeather.svelte';
+  import LatestNews from '#lib/LatestNews.svelte';
+  // import VideoYouTube from '#lib/VideoYouTube.svelte';
+  import VideoTwitch from '#lib/VideoTwitch.svelte';
 
-  import { puppycam1_youtube, nestcamOffice } from '$lib/video-streams.js';
+  import { puppycam1_youtube, nestcamOffice } from '#lib/video-streams.js';
 </script>
 
 <div class="prose prose-sm md:prose-base lg:prose-lg xl:prose-xl">

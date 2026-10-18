@@ -1,7 +1,7 @@
 import { DateTime } from 'luxon';
 import pluralize from 'pluralize';
 
-import { luxonifyShort, type ShortDateTime } from '$lib/datetime.js';
+import { luxonifyShort, type ShortDateTime } from '#lib/datetime.js';
 
 /** The valid collar colors. */
 export enum Collar {

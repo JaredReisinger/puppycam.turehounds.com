@@ -1,8 +1,8 @@
 <script lang="ts">
   import { page } from '$app/state';
-  import { PUBLIC_GOOGLE_TRACKING_ID } from '$env/static/public';
+  import { PUBLIC_GOOGLE_TRACKING_ID } from '$app/env/public';
 
-  import GoogleAnalytics from '$lib/GoogleAnalytics.svelte';
+  import GoogleAnalytics from '#lib/GoogleAnalytics.svelte';
 
   import '../app.css';
 

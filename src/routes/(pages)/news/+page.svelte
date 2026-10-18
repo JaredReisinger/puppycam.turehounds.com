@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { state } from '$lib/news.svelte';
-  import { shortFmt, longFmt } from '$lib/datetime.js';
+  import { state } from '#lib/news.svelte.js';
+  import { shortFmt, longFmt } from '#lib/datetime.js';
 </script>
 
 <div class="prose prose-sm md:prose-base lg:prose-lg xl:prose-xl">

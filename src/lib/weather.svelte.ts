@@ -1,4 +1,4 @@
-import { createAutoFetchState } from '$lib/autofetch-data.svelte.js';
+import { createAutoFetchState } from '#lib/autofetch-data.svelte.js';
 
 // This is an "auto-updating store" that gets the raw news JSON data
 // and massages it into our usable form.  We could theoretically build a

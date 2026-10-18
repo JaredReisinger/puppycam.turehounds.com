@@ -1,11 +1,11 @@
 <script lang="ts">
-  import { PUBLIC_TWITCH_PARENT } from '$env/static/public';
+  import { PUBLIC_TWITCH_PARENT } from '$app/env/public';
 
-  // import VideoNest from '$lib/VideoNest.svelte';
-  // import VideoYouTube from '$lib/VideoYouTube.svelte';
-  import VideoTwitch from '$lib/VideoTwitch.svelte';
+  // import VideoNest from '#lib/VideoNest.svelte';
+  // import VideoYouTube from '#lib/VideoYouTube.svelte';
+  import VideoTwitch from '#lib/VideoTwitch.svelte';
 
-  // import { puppycam1_youtube, nestcamOffice } from '$lib/video-streams.js';
+  // import { puppycam1_youtube, nestcamOffice } from '#lib/video-streams.js';
 </script>
 
 <h1>TEST PAGE</h1>

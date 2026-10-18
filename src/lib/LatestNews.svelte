@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { state as news } from '$lib/news.svelte.js';
-  import { shortFmt } from '$lib/datetime.js';
+  import { state as news } from '#lib/news.svelte.js';
+  import { shortFmt } from '#lib/datetime.js';
 
   let { title }: { title?: string } = $props();
 

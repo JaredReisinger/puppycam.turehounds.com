@@ -6,11 +6,11 @@ import { attrs } from '@mdit/plugin-attrs';
 // import { stylize } from '@mdit/plugin-stylize';
 import { colorPlugin as color } from 'markdown-it-color';
 
-import { createAutoFetchState } from '$lib/autofetch-data.svelte.js';
-import { luxonifyShort, type ShortDateTime } from '$lib/datetime.js';
+import { createAutoFetchState } from '#lib/autofetch-data.svelte.js';
+import { luxonifyShort, type ShortDateTime } from '#lib/datetime.js';
 
 // @ts-expect-error - ts2307 - no type on YAML
-import initialRawNews from '$lib/news.yaml';
+import initialRawNews from '#lib/news.yaml';
 
 const dataUrl = 'news.yaml'; // need full path?
 

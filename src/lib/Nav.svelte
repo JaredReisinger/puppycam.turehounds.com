@@ -9,7 +9,7 @@
     type IconDefinition,
   } from '@fortawesome/free-brands-svg-icons';
 
-  import tureHoundsLogo from '$lib/images/ture-hounds-logo.png';
+  import tureHoundsLogo from '#lib/images/ture-hounds-logo.png';
 
   /** Information about a navigation item/route. */
   type RouteInfo = [string, string, IconDefinition?, string?];

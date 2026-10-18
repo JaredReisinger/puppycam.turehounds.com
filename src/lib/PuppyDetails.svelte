@@ -2,13 +2,13 @@
   import { onMount } from 'svelte';
   import { DateTime, Duration } from 'luxon';
 
-  import { humanizeDuration, shortFmt } from '$lib/datetime.js';
-  import { state as puppyState } from '$lib/puppy-data.svelte.js';
+  import { humanizeDuration, shortFmt } from '#lib/datetime.js';
+  import { state as puppyState } from '#lib/puppy-data.svelte.js';
   import {
     formatPoundsOunces,
     gramsToPounds,
     properName,
-  } from '$lib/puppy-data-utils.js';
+  } from '#lib/puppy-data-utils.js';
 
   let { title, showFuture = false }: { title?: string; showFuture?: boolean } =
     $props();
@@ -48,12 +48,20 @@
     {#if future}
       <!-- recalculate the expectation to only include weeks? -->
       <p>
-        The puppies are expected in {humanizeDuration(age, ['years', 'months', 'weeks', 'days'], 2).text}, give or take.
+        The puppies are expected in {humanizeDuration(
+          age,
+          ['years', 'months', 'weeks', 'days'],
+          2
+        ).text}, give or take.
       </p>
     {:else}
       <!-- need a way to switch units based on a cutoff (weeks/days/... under 16-18 weeks, and then years/months/weeks after that) -->
       <p>
-        The puppies are {humanizeDuration(age, ['weeks', 'days', 'hours', 'minutes'], 2).text} old.
+        The puppies are {humanizeDuration(
+          age,
+          ['weeks', 'days', 'hours', 'minutes'],
+          2
+        ).text} old.
       </p>
     {/if}
 

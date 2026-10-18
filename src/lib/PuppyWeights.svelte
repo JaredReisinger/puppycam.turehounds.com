@@ -232,7 +232,10 @@
                 />
               </g>
 
-              <text x="40" y={i * legendLineHeight} class="fill-current text-collar-{series.collar}"
+              <text
+                x="40"
+                y={i * legendLineHeight}
+                class="fill-current text-collar-{series.collar}"
                 >{series.label}</text
               >
             {/each}

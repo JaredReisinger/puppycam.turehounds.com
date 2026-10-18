@@ -1,10 +1,10 @@
 <script lang="ts">
-  import VideoYouTube from '$lib/VideoYouTube.svelte';
-  import PuppyDetails from '$lib/PuppyDetails.svelte';
-  import PuppyWeather from '$lib/PuppyWeather.svelte';
-  import LatestNews from '$lib/LatestNews.svelte';
+  import VideoYouTube from '#lib/VideoYouTube.svelte';
+  import PuppyDetails from '#lib/PuppyDetails.svelte';
+  import PuppyWeather from '#lib/PuppyWeather.svelte';
+  import LatestNews from '#lib/LatestNews.svelte';
 
-  import { puppycam1_youtube } from '$lib/video-streams.js';
+  import { puppycam1_youtube } from '#lib/video-streams.js';
 </script>
 
 <div class="w-full flex flex-col xl:flex-row gap-4">

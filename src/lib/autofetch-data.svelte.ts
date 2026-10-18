@@ -1,6 +1,6 @@
 // This is an "auto-updating store" used as the backing state for both news and
 // puppy data.  (Maybe it could also front the weather?)
-import { browser } from '$app/environment';
+import { browser } from '$app/env';
 import { DateTime, Duration } from 'luxon';
 import YAML from 'yaml';
 

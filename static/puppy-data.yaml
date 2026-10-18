@@ -3,11 +3,11 @@ defaults:
   tzOffset: '-0700'
 
 birthInfo:
-  - [02-18T23:59, M, Tri, 250, blue, Unknown]
-  - [02-18T23:59, M, Red, 228, red, Unknown]
-  - [02-18T23:59, M, Red, 244, yellow, Unknown]
-  - [02-18T23:59, M, Red, 224, white, Unknown]
-  - [02-18T23:59, M, Tri, 244, green, Unknown]
+  - [12-24T23:59, M, Tri, 250, blue, Unknown]
+  - [12-24T23:59, M, Red, 228, red, Unknown]
+  - [12-24T23:59, M, Red, 244, yellow, Unknown]
+  - [12-24T23:59, M, Red, 224, white, Unknown]
+  - [12-24T23:59, M, Tri, 244, green, Unknown]
 
 weighings:
-  - [02-18T23:59, 250, 250, 250, 250, 250]
+  - [12-24T23:59, 250, 250, 250, 250, 250]

@@ -1,7 +1,7 @@
 <script lang="ts">
-  import PuppyDetails from '$lib/PuppyDetails.svelte';
-  import PuppyWeights from '$lib/PuppyWeights.svelte';
-  import { state as puppyState } from '$lib/puppy-data.svelte.js';
+  import PuppyDetails from '#lib/PuppyDetails.svelte';
+  import PuppyWeights from '#lib/PuppyWeights.svelte';
+  import { state as puppyState } from '#lib/puppy-data.svelte.js';
 </script>
 
 <div class="prose prose-sm md:prose-base lg:prose-lg xl:prose-xl">

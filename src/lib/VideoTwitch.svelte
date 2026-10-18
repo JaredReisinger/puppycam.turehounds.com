@@ -22,15 +22,17 @@
 
   // build the URL from the parts...
   let params = $derived(
-    Object.entries({parent, channel, video, collection, autoplay, muted}).map(([k, v]) => {
-      if (v === undefined) {
-        return undefined;
-      }
-      if (typeof v === 'boolean') {
-        return [k, v ? 'true': 'false'];
-      }
-      return [k, v];
-    }).filter(x => x !== undefined)
+    Object.entries({ parent, channel, video, collection, autoplay, muted })
+      .map(([k, v]) => {
+        if (v === undefined) {
+          return undefined;
+        }
+        if (typeof v === 'boolean') {
+          return [k, v ? 'true' : 'false'];
+        }
+        return [k, v];
+      })
+      .filter((x) => x !== undefined)
   );
 
   let videoQuerystring = $derived(
@@ -38,9 +40,7 @@
   );
 
   // https://player.twitch.tv/?<channel, video, or collection>&parent=streamernews.example.com
-  let videoUrl = $derived(
-    `https://player.twitch.tv/?${videoQuerystring}`
-  );
+  let videoUrl = $derived(`https://player.twitch.tv/?${videoQuerystring}`);
 
   // $inspect(parent, channel, params, videoQuerystring, videoUrl);
 </script>

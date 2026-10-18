@@ -1,16 +1,16 @@
 <script lang="ts">
-  import { dev } from '$app/environment';
+  import { dev } from '$app/env';
   import { page } from '$app/state';
-  import { PUBLIC_TWITCH_PARENT } from '$env/static/public';
+  import { PUBLIC_TWITCH_PARENT } from '$app/env/public';
   import type { Snapshot } from './$types';
 
-  import Nav from '$lib/Nav.svelte';
-  import VideoTwitch from '$lib/VideoTwitch.svelte';
-  import PuppyDetails from '$lib/PuppyDetails.svelte';
-  import PuppyWeather from '$lib/PuppyWeather.svelte';
-  import LatestNews from '$lib/LatestNews.svelte';
+  import Nav from '#lib/Nav.svelte';
+  import VideoTwitch from '#lib/VideoTwitch.svelte';
+  import PuppyDetails from '#lib/PuppyDetails.svelte';
+  import PuppyWeather from '#lib/PuppyWeather.svelte';
+  import LatestNews from '#lib/LatestNews.svelte';
 
-  import { state as puppyState } from '$lib/puppy-data.svelte.js';
+  import { state as puppyState } from '#lib/puppy-data.svelte.js';
   import { onMount } from 'svelte';
 
   // FUTURE: support undefined as "indeterminate" state... for now, only bool

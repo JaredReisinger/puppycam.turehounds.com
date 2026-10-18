@@ -2,8 +2,8 @@
   import { onMount } from 'svelte';
   import { DateTime, Duration } from 'luxon';
 
-  import { shortFmt } from '$lib/datetime.js';
-  import { state as weatherState } from '$lib/weather.svelte.js';
+  import { shortFmt } from '#lib/datetime.js';
+  import { state as weatherState } from '#lib/weather.svelte.js';
 
   let { title = 'Current puppy weather' }: { title?: string } = $props();
 
