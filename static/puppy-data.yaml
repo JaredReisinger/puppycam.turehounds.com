@@ -3,11 +3,11 @@ defaults:
   tzOffset: '-0700'
 
 birthInfo:
-  - [12-24T23:59, M, Tri, 250, blue, Unknown]
-  - [12-24T23:59, M, Red, 228, red, Unknown]
-  - [12-24T23:59, M, Red, 244, yellow, Unknown]
-  - [12-24T23:59, M, Red, 224, white, Unknown]
-  - [12-24T23:59, M, Tri, 244, green, Unknown]
+  - [12-24T23:59, M, Red, 250, blue, Puppy 1 (assumed)]
+  - [12-24T23:59, M, Red, 245, red, Puppy 2 (assumed)]
+  # - [12-24T23:59, M, Red, 245, yellow, Puppy 3]
+  # - [12-24T23:59, M, Red, 245, white, Puppy 4]
+  # - [12-24T23:59, M, Tri, 245, green, Puppy 5]
 
 weighings:
-  - [12-24T23:59, 250, 250, 250, 250, 250]
+  # - [12-24T23:59, 250, 250]

@@ -1,14 +1,20 @@
 defaults:
-  year: '2026'
+  year: '2027'
   tzOffset: '-0700'
 
 news:
-  10-25T12:00: |
+  # 01-02T12:00: ...
+  2026-11-24T13:00: |
+    #### Ultrasound confirms puppies!
+
+    We have confirmation that two _**very healthy-sized**_ puppies are growing. We were hoping for more, but two is definitely better than zero.  An X-ray is scheduled for Friday, December 18, to be absolutely sure.
+
+  2026-10-25T12:00: |
     #### Hedy and Momma B's roadtrip
 
     Hedy and Barbara took a roadtrip to Grass Valley, CA, where Hedy had two TCI (trans-cervical insemination) procedures; one on Friday, October 23, 2026, and one on Saturday, October 24, 2026.  Her progesterone test numbers were perfect, so everything was ideal for the insemination.  Now it's a waiting game... a month or so until an ultrasound to verify puppies, and then an x-ray shortly before her due date to confirm an exact number.
 
-  10-14T12:00: |
+  2026-10-14T12:00: |
     #### The countdown begins!
 
     Our girl Hedy has come into season, and plans are underway for Barbara to drive with her to have her inseminated via TCI (trans-cervical insemination). If our math is correct and if everything takes, her due date should be around December 24, 2026.

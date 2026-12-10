@@ -1,14 +1,14 @@
 <script lang="ts">
   import { PUBLIC_TWITCH_PARENT } from '$app/env/public';
 
-  import VideoNest from '#lib/VideoNest.svelte';
+  // import VideoNest from '#lib/VideoNest.svelte';
   import PuppyDetails from '#lib/PuppyDetails.svelte';
   import PuppyWeather from '#lib/PuppyWeather.svelte';
   import LatestNews from '#lib/LatestNews.svelte';
   // import VideoYouTube from '#lib/VideoYouTube.svelte';
   import VideoTwitch from '#lib/VideoTwitch.svelte';
 
-  import { puppycam1_youtube, nestcamOffice } from '#lib/video-streams.js';
+  // import { puppycam1_youtube, nestcamOffice } from '#lib/video-streams.js';
 </script>
 
 <div class="prose prose-sm md:prose-base lg:prose-lg xl:prose-xl">
@@ -18,13 +18,13 @@
     Having puppies in the house is <em>ridiculously</em> fun, especially as they get
     bigger and start to play. The next best thing to having them in your house is
     at least being able to check in on them at any time. We had a puppycam available
-    for Disa's first litter and decided to do it again for this one.
+    for Disa’s first litter and decided to do it again for this one.
   </p>
 
   <p>
-    If history is any indicator, morning time—around 8am MST, say—will be a good
-    time to see puppy activity. That’s when I (Jared) jump in with the puppies
-    to get my fix before starting work.
+    If history is any indicator, morning time—around 7-8am MST, say—will be a
+    good time to see puppy activity. That’s when I (Jared) jump in with the
+    puppies to get my fix before starting work.
   </p>
 
   <h2>Technical details</h2>
@@ -79,12 +79,9 @@
 
   <p>
     Nest cameras are expensive, and you have to pay for the associated cloud
-    service in order to get live-streaming. I decided to look at an inexpensive <a
-      href="https://reolink.com"
-      target="_blank">Reolink</a
-    >
-    camera, paired with
-    <a href="https://docs.datarhei.com/restreamer">datarhei Restreamer</a>
+    service in order to get live-streaming. I decided to look at an inexpensive
+    <a href="https://reolink.com" target="_blank">Reolink</a> camera, paired
+    with <a href="https://docs.datarhei.com/restreamer">datarhei Restreamer</a>
     running on my local Linux server. Restreamer takes care of pulling the live video
     stream from the camera (an RSTP stream), and publishes it to the
     <del
@@ -95,16 +92,15 @@
     >
     <a href="https://www.twitch.tv/turehounds" target="_blank"
       >Ture Hound Twitch channel</a
-    >. I previously spent a fair amount of effort getting HLS video to stream
-    into the page <em>without</em> using an <code>iframe</code> so that I could
+    >. I previously spent a fair amount of effort getting HLS video to stream
+    into the page <em>without</em> using an <code>iframe</code> so that I could
     have more control over the exact rendering and layout. Using YouTube/Twitch
     as the streaming source, however, puts me right back into using an
     <code>iframe</code> again. Fortunately, there are some CSS tricks that give me
-    enough layout control for what I want.
+    enough layout control for what I want.
   </p>
 
-  <div class="example not-prose aspect-[16/9]">
-    <!-- <VideoYouTube videoId={puppycam1_youtube} controls={false} autoplay /> -->
+  <div class="example not-prose aspect-16/9">
     <VideoTwitch
       parent={PUBLIC_TWITCH_PARENT}
       channel="turehounds"
@@ -114,60 +110,34 @@
   </div>
 
   <p>
-    As noted, I first switched to YouTube, but as a platform that’s more focused
+    As noted, I first switched to YouTube, but as a platform that’s more focused
     on individual videos, it insists on changing the video ID <em>every time</em
     > it thinks the stream ends… which includes any time the feed gets interrupted.
-    When the ID changes, I have to change the reference that this site uses, and that’s
-    a pain! Twitch, however, was designed for gamers/creators who have a persistent
+    When the ID changes, I have to change the reference that this site uses, and that’s
+    a pain! Twitch, however, was designed for gamers/creators who have a persistent
     “channel”, and the channel name itself does not change no matter how many times
-    to stop/restart streaming.
-  </p>
-
-  <h4>First implementation...</h4>
-
-  <p>
-    Even before this iteration of PuppyCam, we had a few
-    <a href="https://nest.com" target="_blank">Nest</a>
-    cameras, for security. We use them so that we can easily keep an eye on things,
-    including being able to peek in at the pups at night-time—the cameras use infrared
-    in low-light situations so we don’t need to turn on a light just to check on them.
-    One can also, as a camera owner, choose to make the feed from the camera “public”,
-    which allows you to share a public link to the feed on the
-    <code>nest.com</code>
-    site,
-    <em>or</em>
-    you can embed the video on your own site:
-  </p>
-
-  <div class="example not-prose aspect-[16/9]">
-    <VideoNest publicId={nestcamOffice} />
-  </div>
-
-  <p>
-    For PuppyCam, I use a little bit of HTML/CSS magic to make one of the videos
-    look like it’s “inset” into the other. (Coming soon... I just need to mount
-    the camera on the whelping box first!)
+    you stop/restart streaming.
   </p>
 
   <h3 id="puppy-details">Puppy details</h3>
 
   <p>
     In this site’s first incarnation, the details about the puppies had been
-    typed in by hand. Now, it’s driven by a data file that still has to be typed
-    in, but it’s entered in a very concise and minimal way. It would be awesome
+    typed in by hand. Now, it’s driven by a data file that still has to be typed
+    in, but it’s entered in a very concise and minimal way. It would be awesome
     if the puppy weights could truly auto-update, but that would mean some kind
     of weight-measuring pad, being able to track which puppy is on the pad at
-    any given moment, and so on… I mean, that would be
-    <em>undeniably</em>
-    cool, but it’s beyond my reach at the moment.
+    any given moment, and so on… I mean, that would be <em>undeniably</em> cool, but
+    it’s beyond my reach at the moment.
   </p>
 
   <p>
-    That said, the table is now not only data-driven, but it also checks every
-    30 minutes or so to see if there’s any updated data. If it has, the table
-    will auto-update to reflect the latest weights, without requiring you to
-    refresh the page. While I’m not likely to update the weights every 30
-    minutes, this ensures that the page will always be current.
+    That said, the table is now not only data-driven, but your browser checks
+    every 30 minutes or so to see if there’s any updated data. If there is
+    something new, the table will auto-update to reflect the latest weights,
+    without requiring you to refresh the full page. While I’m not likely to
+    update the weights every 30 minutes, this ensures that the page will always
+    be current.
   </p>
 
   <div class="example not-prose auto">
@@ -187,7 +157,7 @@
 
   <p>
     Okay... now <em>this</em> part of the site is a
-    <em><strong>completely</strong></em> gratuitous use of technology. It’s a complete
+    <em><strong>completely</strong></em> gratuitous use of technology. It’s a complete
     sub-system in and of itself. It comprises:
   </p>
   <ul>
@@ -215,16 +185,16 @@
 
   <p>
     SensorPush also exposes a programmatic API so that you can get the raw data
-    they have saved from the individual sensors. Their API is rather complex,
-    however, and also requires performing proper authentication using your (my!)
-    personal SensorPush password. Since (a) I don’t want to expose my password
-    even within the source of the web page, (b) the PuppyCam site only needs the
-    most-recent temperature/humidity reading, and (c) when the PuppyCam goes
-    viral it could start requesting the information
+    they have saved from the individual sensors. Their API requires performing
+    proper authentication using your (my!) personal SensorPush password. Since
+    (a) I don’t want to expose my password even within the source of the web
+    page, (b) the PuppyCam site only needs the most-recent temperature/humidity
+    reading, and (c) when the PuppyCam goes viral it could start requesting the
+    information
     <em>millions</em>
     of times 😉, the “most sane” thing to do is to run a tiny one-off web server whose
     job is to periodically poke the SensorPush API to get the latest reading, and
-    to also serve that information publicly.
+    expose that cached value publicly with no authentication required.
   </p>
 
   <p>All of which means it’s a…</p>
@@ -233,10 +203,9 @@
 
   <p>
     I’ve written a small program/web-server in
-    <a href="https://golang.org/" target="_blank">Go</a>
+    <a href="https://go.dev/" target="_blank">Go</a>
     that performs all of the necessary work for getting the temperature and humidity
-    from the SensorPush API, and then turns around and exposes it as a simple data
-    feed at
+    from the SensorPush API, and exposing that as a simple data feed at
     <a href="https://sensors.turehounds.com/sensors" target="_blank"
       ><code>https://sensors.turehounds.com/sensors</code></a
     >. If you visit that link, you’ll see some additional potential data metrics
@@ -245,13 +214,26 @@
     temperature and humidity.
   </p>
 
+  <p class="aside">
+    If you have some SensorPush devices and are interested, you can find the
+    project at <a
+      href="https://github.com/JaredReisinger/sensorpush-proxy"
+      target="_blank">JaredReisinger/<b>sensorpush-proxy</b> on GitHub</a
+    >. There’s even a
+    <a href="https://hub.docker.com/r/jaredreisinger/sensorpush-proxy"
+      >Docker microcontainer</a
+    > if you want something you can just pull and run immediately. The docs explain
+    how to get your SensorPush credentials and store them safely, and how to discover
+    the IDs of your devices.
+  </p>
+
   <p>
     This small program runs on spare hardware that’s been cobbled together over
     the years and turned into a little Linux box running my own personal private
     “cloud”. It could just as easily run “in the (real) cloud”—and in
     would/will, if the PuppyCam actually goes viral!—but it doesn’t cost
     anything (more) to run it on a machine that I already have and that is
-    already exposed to the internet as half-a-dozen other virtual servers.
+    already exposed to the internet as a dozen other virtual servers.
   </p>
 
   <h4 id="weather-component">Auto-updating in-browser logic</h4>
@@ -273,7 +255,7 @@
 
   <p>
     Wooo! 🎉 <em
-      >And yes, that’s a live and accurate reading, assuming that everything is
+      >And yes, that’s a live and accurate reading, assuming that everything is
       working as it should.</em
     >
   </p>
@@ -321,5 +303,9 @@
 
   .example.auto {
     width: fit-content;
+  }
+
+  .aside {
+    @apply mx-2 lg:mx-4 bg-gray-100 border border-gray-300 p-2 lg:p-4 rounded-lg prose prose-sm lg:prose-sm xl:prose-base max-w-none;
   }
 </style>
