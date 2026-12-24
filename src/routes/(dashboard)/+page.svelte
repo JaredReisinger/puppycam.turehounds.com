@@ -2,7 +2,7 @@
   import { dev } from '$app/env';
   import { page } from '$app/state';
   import { PUBLIC_TWITCH_PARENT } from '$app/env/public';
-  import type { Snapshot } from './$types';
+  import { snapshot } from '$app/navigation';
 
   import Nav from '#lib/Nav.svelte';
   import VideoTwitch from '#lib/VideoTwitch.svelte';
@@ -34,17 +34,18 @@
     };
   });
 
-  let future = $derived(puppyState.data.future);
+  // let future = $derived(puppyState.data.future);
   let showFuture = $derived(devFutureOverride || false);
-  let showVideo = $derived(devVideoOverride || flags.video || !future);
+  let showVideo = $derived(devVideoOverride || flags.video || puppyState.data.showVideo);
   let showKiosk = $derived(kioskMode || flags.kiosk);
 
-  export const snapshot: Snapshot<[boolean, boolean, boolean]> = {
+  snapshot({
     capture: () => [kioskMode, letterboxed, showInfo],
     restore: (value) => {
       [kioskMode, letterboxed, showInfo] = value;
     },
-  };
+
+  });
 
   // $effect(() => {
   //   if (kioskMode) {
@@ -83,7 +84,7 @@
             class="max-w-full max-h-full aspect-16/9 mx-auto my-auto bg-gray-500 flex flex-wrap justify-around content-around text-white text-xl"
           >
             <div class="p-5 text-center italic">
-              No video available until after puppies have been born!
+              No video available yet!
             </div>
           </div>
         </div>

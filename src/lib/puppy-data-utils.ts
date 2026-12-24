@@ -78,7 +78,7 @@ export interface RawPuppyData {
     year?: string;
     tzOffset?: string;
   };
-
+  showVideo: boolean;
   birthInfo: [ShortDateTime, SexKey, ColorKey, Weight, CollarKey, Nickname][];
   weighings?: [ShortDateTime, ...Array<Weight>][];
 }
@@ -86,12 +86,13 @@ export interface RawPuppyData {
 export interface PuppyData {
   dogs: DogInfo[];
   latestDate: DateTime;
+  showVideo: boolean;
   future: boolean;
 }
 
 export function massageData(rawData?: RawPuppyData): PuppyData {
   if (!rawData) {
-    return { dogs: [], latestDate: DateTime.now(), future: true };
+    return { dogs: [], latestDate: DateTime.now(), showVideo: false, future: true };
   }
 
   const defaultYear = rawData.defaults?.year;
@@ -137,10 +138,12 @@ export function massageData(rawData?: RawPuppyData): PuppyData {
   // const byCollar = Object.fromEntries(dogs.map((dog) => [dog.collar, dog]));
 
   const future = dogs[0].birthdate.diffNow().toMillis() > 0;
+  const showVideo = rawData.showVideo && !future
 
   const data: PuppyData = {
     dogs,
     latestDate,
+    showVideo,
     future,
   };
 
