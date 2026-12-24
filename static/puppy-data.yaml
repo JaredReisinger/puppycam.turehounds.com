@@ -2,7 +2,7 @@ defaults:
   year: '2026'
   tzOffset: '-0700'
 
-showVideo: false
+showVideo: true
 
 birthInfo:
   - [12-21T13:45, F, Red, 226, blue, Puppy 1]
