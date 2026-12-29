@@ -5,8 +5,8 @@ defaults:
 showVideo: true
 
 birthInfo:
-  - [12-21T13:45, F, Red, 226, blue, The Girl]
-  - [12-21T13:45, M, Red, 207, red, The Boy]
+  - [12-21T13:45, F, Red, 226, blue, Lucia]
+  - [12-21T13:45, M, Red, 207, red, Lux]
   # - [12-24T23:59, M, Red, 245, yellow, Puppy 3]
   # - [12-24T23:59, M, Red, 245, white, Puppy 4]
   # - [12-24T23:59, M, Tri, 245, green, Puppy 5]
